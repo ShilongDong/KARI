@@ -1,0 +1,21 @@
+train_file: '/mnt/data/MedCLIP_MGCA/KARI/data/puberty/train.csv'
+valid_file: '/mnt/data/MedCLIP_MGCA/KARI/data/puberty/val.csv'
+test_file: '/mnt/data/MedCLIP_MGCA/KARI/data/puberty/test.csv'
+# 手部 X 光图像根目录 (csv 里 img_path 形如 'M009072119/DR.png')
+data_root: '/mnt/data/download/puberty_dataset'
+dataset: 'puberty'
+
+# KARI 预训练权重路径（img_encoder 权重）
+pretrain: '/mnt/data/MedCLIP_MGCA/KARI/outputs/kari_pretrain/checkpoints/kari-epoch=021-val_loss=0.6515.ckpt'
+config_path: '/mnt/data/MedCLIP_MGCA/KARI/outputs/kari_pretrain/resolved_config.json'
+
+model: 'deit'
+image_res: 224
+batch_size: 32
+test_batch_size: 64
+data_pct: 1.0
+# 二分类 (性早熟 vs 非性早熟), 单标签, 用 1 个 logit + BCEWithLogitsLoss
+num_classes: 1
+
+optimizer: {opt: adamW, lr: 1e-5, weight_decay: 0.02}
+schedular: {sched: cosine, lr: 1e-5, epochs: 60, min_lr: 1e-5, decay_rate: 1, warmup_lr: 1e-5, warmup_epochs: 5, cooldown_epochs: 0}

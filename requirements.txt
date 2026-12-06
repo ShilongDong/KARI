@@ -1,0 +1,41 @@
+# Core deep-learning stack
+torch>=2.1
+torchvision>=0.16
+pytorch-lightning>=2.0,<3.0
+transformers>=4.36
+timm>=0.9
+fairscale>=0.4.13
+
+# Configuration and experiment logging
+ruamel.yaml>=0.17
+tensorboard>=2.12
+tensorboardX>=2.6
+torchmetrics>=1.0
+
+# Data processing and evaluation
+numpy>=1.23
+pandas>=1.5
+Pillow>=9.5
+opencv-python>=4.8
+albumentations>=1.3
+pydicom>=2.3
+scikit-image>=0.20
+scikit-learn>=1.2
+pycocotools>=2.0.7
+openpyxl>=3.1
+
+# Knowledge generation and text preprocessing
+openai>=1.0
+nltk>=3.8
+spacy>=3.5
+
+# DINOv3 runtime utilities
+ftfy>=6.1
+omegaconf>=2.3
+regex>=2023.0
+submitit>=1.5
+termcolor>=2.3
+
+# General utilities
+matplotlib>=3.7
+tqdm>=4.65

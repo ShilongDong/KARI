@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# KARI: local datasets, model assets, and experiment outputs
+/data/
+/weight/
+/dinov3-main/weight/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+outputs/
+lightning_logs/
+wandb/
+.env
+.env.*
+# This is a source package, not a virtual environment.
+!/dinov3-main/dinov3/env/
+!/dinov3-main/dinov3/env/*.py
+# Local detection visualization
+/Finetuning/detection/vis_pos.png

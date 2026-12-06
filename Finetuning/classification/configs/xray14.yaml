@@ -1,0 +1,23 @@
+train_file: '/mnt/data/MedCLIP_MGCA/KARI/data/xray14/official_train.csv'
+valid_file: '/mnt/data/MedCLIP_MGCA/KARI/data/xray14/official_valid.csv'
+test_file: '/mnt/data/MedCLIP_MGCA/KARI/data/xray14/official_test.csv'
+# PNG 图像根目录（CSV 中已包含完整路径，此参数保留但不使用）
+data_root: '/mnt/data/download/Chestxray/'
+dataset: 'xray14'
+
+# KARI 预训练权重路径（img_encoder 权重）
+pretrain: '/mnt/data/MedCLIP_MGCA/KARI/outputs/kari_pretrain/checkpoints/kari-epoch=021-val_loss=0.6515.ckpt'
+config_path: '/mnt/data/MedCLIP_MGCA/KARI/outputs/kari_pretrain/resolved_config.json'
+
+model: 'deit'
+image_res: 224
+# batch_size 推荐:  1% → 48,  10% → 64,  100% → 128
+batch_size: 48
+test_batch_size: 256
+# data_pct: 训练数据比例  0.01=1%, 0.1=10%, 1.0=100%
+data_pct: 0.01
+# ChestX-ray14 有 14 个疾病类别（多标签分类）
+num_classes: 14
+
+optimizer: {opt: adamW, lr: 1e-5, weight_decay: 0.02}
+schedular: {sched: cosine, lr: 1e-5, epochs: 60, min_lr: 1e-5, decay_rate: 1, warmup_lr: 1e-5, warmup_epochs: 5, cooldown_epochs: 0}

@@ -1,0 +1,19 @@
+train_file: '/mnt/data/MedCLIP_MGCA/KARI/data/siimacr/train.csv'
+valid_file: '/mnt/data/MedCLIP_MGCA/KARI/data/siimacr/val.csv'
+test_file: '/mnt/data/MedCLIP_MGCA/KARI/data/siimacr/test.csv'
+# PNG 图像根目录（png_images/ 和 png_masks/ 在此目录下）
+data_root: '/mnt/data/download/SIIM-ACR-pneumothorax'
+dataset: 'siim'
+
+# KARI 预训练权重路径（img_encoder 权重）
+pretrain: '/mnt/data/MedCLIP_MGCA/KARI/outputs/kari_pretrain/checkpoints/kari-epoch=021-val_loss=0.6515.ckpt'
+config_path: '/mnt/data/MedCLIP_MGCA/KARI/outputs/kari_pretrain/resolved_config.json'
+
+image_res: 224
+batch_size: 32
+test_batch_size: 64
+data_pct: 0.01
+num_classes: 1
+
+optimizer: {opt: adamW, lr: 1e-5, weight_decay: 0.02}
+schedular: {sched: cosine, lr: 1e-5, epochs: 500, min_lr: 1e-5, decay_rate: 1, warmup_lr: 1e-5, warmup_epochs: 50, cooldown_epochs: 0, patience: 50}
